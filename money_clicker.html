@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+   <html>
+      <title>money clicker</title>
+   <p class="stats" id="stats.totalMoney" style=>totalMoney</p>
+   <p class="stats" id="stats.mpcs" style=>mps</p>
+   <body style="background-color:rgb(0,200,0);text-align:center;font-family:verdana;font-weight:6px;">
+         <p style="font-size:50px"></p>
+      <button disabled class="clicker" id="money" style="font-size:40px">$0</button>
+         <p style="font-size:20px"></p>
+      <button class="clicker" style="font-size:20px;" onclick="addMoney()">Click <strong>me</strong> for money</button>
+   
+         <p></p>
+   <style>
+      .clicker {color:yellow;background-color:green;font-family:verdana;border-color:green;outline-style:ridge;outline-color:gold;text-shadow: 3px 3px 3px black}
+      
+      .upg {color:yellow;background-color:green;font-family:verdana;border-color:green;outline-style:ridge;outline-color:gold;text-shadow: 2px 2px 3px black}
+      
+      .textiguess {-webkit-text-stroke-width:2px;-webkit-text-stroke-color:gold;color:green;paint-order:stroke fill}
+
+      .stats {color:green;text-align:left;font-size:20px}
+   </style>
+   
+   <button id="cUpg1" class="upg" onclick="cUpgrade1()"><strong>⚊</strong> Upgrade 1</button>
+      <p style="font-size:10px"></p>
+   <button id="cUpg2" class="upg" onclick="cUpgrade2()"><strong>⚌</strong> Upgrade 2</button>
+      <p style="font-size:10px"></p>
+   <button id="cUpg3" class="upg" onclick="cUpgrade3()"><strong>☰</strong> Upgrade 3</button>
+      <p style="font-size:30px"></p>
+   <button id="aUpg1" class="upg" onclick="aUpgrade1()"><strong>⚋</strong> Upgrade 1</button>
+      <p style="font-size:10px"></p>
+   <button id="aUpg2" class="upg" onclick="aUpgrade2()"><strong>⚏</strong> Upgrade 2</button>
+      <p style="font-size:10px"></p>
+   <button id="aUpg3" class="upg" onclick="aUpgrade3()"><strong>☷</strong> Upgrade 3</button>
+
+      <p style="font-size:10px"></p>
+   <p class="stats" id="stats.totalUpg" style=>totalUpg</p>
+   
+   <script>
+      let money=0;
+      let mpc=1;
+      let mps=0;
+      let totalMoney=0;
+      let totalUpg=0;
+
+      let cUpg1=0;
+      let cUpg2=0;
+      let cUpg3=0;
+      let aUpg1=0;
+      let aUpg2=0;
+      let aUpg3=0;
+
+      let cUpgCost1=15;
+      let cUpgCost2=390;
+      let cUpgCost3=1610;
+      let aUpgCost1=140;
+      let aUpgCost2=930;
+      let aUpgCost3=3690;
+
+      let buttonR=118;
+
+      moneyPerSecond();
+      Constant();
+
+         function Constant() {
+         // if you can read you'll know what this is
+            setTimeout(Constant,1);
+            totalUpg=cUpg1+cUpg2+cUpg3+aUpg1+aUpg2+aUpg3;
+          
+            document.getElementById("money").textContent="$" + money;
+            document.getElementById("stats.totalMoney").textContent="total money: " + totalMoney;
+            document.getElementById("stats.mpcs").textContent="mpc: " + mpc + " | mps: " + mps;
+            document.getElementById("stats.totalUpg").textContent="total upgrades: " + totalUpg;
+
+            // what the text says with the upgrades i give up
+            document.getElementById("cUpg1").textContent="⚊ Upgrade 1 ($"+cUpgCost1+")";
+            document.getElementById("cUpg2").textContent="⚌ Upgrade 2 ($"+cUpgCost2+")";
+            document.getElementById("cUpg3").textContent="☰ Upgrade 3 ($"+cUpgCost3+")";
+            document.getElementById("aUpg1").textContent="⚋ Upgrade 1 ($"+aUpgCost1+")";
+            document.getElementById("aUpg2").textContent="⚏ Upgrade 2 ($"+aUpgCost2+")";
+            document.getElementById("aUpg3").textContent="☷ Upgrade 3 ($"+aUpgCost3+")";
+         }
+         function addMoney() {
+            money=money+mpc;
+            totalMoney=totalMoney+mpc;
+            document.getElementById("money").textContent="$" + money;
+         };
+         function moneyPerSecond() {
+         // this literally just runs every second :3
+            setTimeout(moneyPerSecond,1000);
+            money=money+mps;
+            totalMoney=totalMoney+mps;
+         }
+         function cUpgrade1() {
+            if(money>=cUpgCost1) {
+               money=money-cUpgCost1;
+               cUpg1++;
+               mpc=mpc+1;
+               cUpgCost1=Math.round(cUpgCost1*1.04);
+            }
+         };
+         function cUpgrade2() {
+            if(money>=cUpgCost2) {
+               money=money-cUpgCost2;
+               cUpg2++;
+               mpc=mpc+5;
+               cUpgCost2=Math.round(cUpgCost2*1.035);
+            }
+         };
+         function cUpgrade3() {
+            if(money>=cUpgCost3) {
+               money=money-cUpgCost3;
+               cUpg3++;
+               mpc=mpc+20;
+               cUpgCost3=Math.round(cUpgCost3*1.03);
+            }
+         };
+         function aUpgrade1() {
+            if(money>=aUpgCost1) {
+               money=money-aUpgCost1;
+               aUpg1++;
+               mps=mps+1;
+               aUpgCost1=Math.round(aUpgCost1*1.0375);
+            }
+         };
+         function aUpgrade2() {
+            if(money>=aUpgCost2) {
+               money=money-aUpgCost2;
+               aUpg2++;
+               mps=mps+5;
+               aUpgCost2=Math.round(aUpgCost2*1.0325);
+            }
+         };
+         function aUpgrade3() {
+            if(money>=aUpgCost3) {
+               money=money-aUpgCost3;
+               aUpg3++;
+               mps=mps+30;
+               aUpgCost3=Math.round(aUpgCost3*1.0275);
+            }
+         };
+   </script>
+   </body>
+</html>

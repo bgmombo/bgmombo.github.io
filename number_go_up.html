@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html>
+      <body style="font-family:sans-serif;background-color:black;color:white;line-height:10px">
+   		 <title>number go up simulator</title>
+   		 <p style="font-size:30px">watch this number go up!!</p>
+   		 <p style="font-size:45px;color:gray" id="multiplier">1x</p>
+      <p style="font-size:45px;color:gray" id="milliseconds">500ms</p>
+   			<h1 style="font-size:150px;text-align:center;" id="number"></h1>
+   			<p style="text-align:center;color:gold;font-size:50px" id="buff"><p>
+      <p style="text-align:center;color:gold;font-size:40px" id="font"><p>
+   <script>	
+        		let number=0;
+        		let numberPerSecond=1;
+        		let multiplier=1;
+        		let additive=0;
+        		let totalMultiplier=1;
+          let ms=500;
+          // ms means milliseconds (if you didnt know)
+    
+        		let buffId=0;
+          let actualFont='';
+          let previousFont=0;
+        		
+        		Add();
+          Font();
+          setTimeout(Buff,7500)
+        		document.getElementById("multiplier").textContent="1x";
+        			
+     		function Add() {
+     		  	setTimeout(Add,ms);
+     
+     			  document.getElementById("number").textContent=number;
+     		  	number=number+(Math.round(Math.random(numberPerSecond)*multiplier));
+     		};
+     		function Buff() {
+     			  setTimeout(Buff,7500);
+     			  setTimeout(hideBuffNotif,3000);
+     			
+     			  buffId=(Math.round(Math.random()*2));
+        
+          // all of these formulas are very arbitrary just bear with me
+        
+       			if(buffId===0) {
+       				multiplier=(Math.round(Math.random()*number/350/multiplier+1))
+       				totalMultiplier=totalMultiplier+multiplier;
+       				document.getElementById("buff").textContent="+"+multiplier+"x multiplier!";	
+       				document.getElementById("multiplier").textContent=totalMultiplier+"x";
+       				multiplier=totalMultiplier;	
+       			};
+       			if(buffId===1) {
+       				  additive=1+(Math.round(Math.random(additive)*number/3+multiplier+multiplier))
+       				  document.getElementById("buff").textContent="gained +"+additive+"!";
+       				  number=number+additive;
+       			};
+          if(buffId===2) {
+       				  ms=ms-(Math.round(Math.random()*35))
+       				  document.getElementById("buff").textContent="now adds every "+ms+"ms!";
+             document.getElementById("milliseconds").textContent=ms+"ms";
+       			};
+     		};
+     		function hideBuffNotif() {
+     		   document.getElementById("buff").textContent="";
+     		};
+       function hideFontTextNotif() {
+          document.getElementById("font").textContent="";
+       };
+       
+       function Font() {
+          const realFont=document.getElementById('number');
+          const font=(Math.round(Math.random()*5));
+        
+          if(font<=1) {
+             if(previousFont===1) {
+                document.getElementById("font").textContent="font didnt change";
+             } else {
+                realFont.style.fontFamily='sans-serif';
+                actualFont='Sans-Serif';
+                previousFont=1;
+                document.getElementById("font").textContent="font changed to "+actualFont;
+             };
+          };
+          if(font===2) {
+             if(previousFont===2) {
+                document.getElementById("font").textContent="font didnt change";
+             } else {
+                realFont.style.fontFamily='Times New Roman, sans-serif';
+                actualFont='Times New Roman';
+                previousFont=2;
+                document.getElementById("font").textContent="font changed to "+actualFont;
+             };
+          };
+          if(font===3) {
+             if(previousFont===3) {
+                document.getElementById("font").textContent="font didnt change";
+             } else {
+                realFont.style.fontFamily='monospace, sans-serif';
+                actualFont='Courier New';
+                previousFont=3;
+                document.getElementById("font").textContent="font changed to "+actualFont;
+             };
+          };
+          if(font===4) {
+             if(previousFont===4) {
+                document.getElementById("font").textContent="font didnt change";
+             } else {
+                realFont.style.fontFamily='cursive, sans-serif';
+                actualFont='Comic Sans';
+                previousFont=4;
+                document.getElementById("font").textContent="font changed to "+actualFont;
+             };
+          };
+          if(font===5) {
+             if(previousFont===5) {
+                document.getElementById("font").textContent="font didnt change";
+             } else {
+                realFont.style.fontFamily='Trebuchet MS, sans-serif';
+                actualFont='Trebuchet MS';
+                previousFont=5;
+                document.getElementById("font").textContent="font changed to "+actualFont;
+             };
+          };
+     
+          setTimeout(Font,5000);
+          setTimeout(hideFontTextNotif,3000);
+       };
+  	</script>
+   </body>
+</html>

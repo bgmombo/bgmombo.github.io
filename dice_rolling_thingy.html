@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+   <body style="text-align:center;background-color:rgb(100,60,30);color:white;line-height:1px;font-family:cursive">
+      <p style="font-size:60px;text-shadow: 18px 8px 8px black" id="frame1">⠀</p>
+      <p style="font-size:60px;text-shadow: 15px 7px 7px black" id="frame2">⠀</p>
+      <p style="font-size:60px;text-shadow: 12px 6px 6px black" id="frame3">⠀</p>
+      <p style="font-size:60px;text-shadow: 9px 5px 5px black" id="frame4">⠀</p>
+      <p style="font-size:60px;text-shadow: 6px 4px 4px black" id="frame5">⠀</p>
+      <p style="font-size:60px;text-shadow: 3px 3px 3px black" id="frame6">⠀</p>
+      <button style="outline-style:ridge;outline-color:gold;border-color:rgb(14,10,8);font-family:cursive;color:white;background-color:rgb(140,100,80);font-size:30px;text-shadow: 2px 2px 3px black" id="roller" onclick="roll()">roll</button>
+     
+   </body>
+   <script>
+      const rolls=['⚀','⚁','⚂','⚃','⚄','⚅'];
+      let finalRoll=0;
+      let rollTimes=0;
+     
+      let roller=document.getElementById("roller");
+
+      function sleep(ms) {
+         return new Promise(resolve=>setTimeout(resolve,ms))
+      };
+
+      async function roll() {
+         let roll=0;
+         rollTimes++;
+       
+         roll=rolls[Math.floor(Math.random()*rolls.length)];
+         document.getElementById("frame1").textContent="⬦";
+         roller.disabled=true;
+         await sleep(250);
+         roll=rolls[Math.floor(Math.random()*rolls.length)];
+         document.getElementById("frame2").textContent=roll;
+         document.getElementById("frame1").textContent="⠀";
+         await sleep(250);
+         roll=rolls[Math.floor(Math.random()*rolls.length)];
+         document.getElementById("frame3").textContent="⬦";
+         document.getElementById("frame2").textContent="⠀";
+         await sleep(250);
+         roll=rolls[Math.floor(Math.random()*rolls.length)];
+         document.getElementById("frame4").textContent=roll;
+         document.getElementById("frame3").textContent="⠀";
+         await sleep(250);
+         roll=rolls[Math.floor(Math.random()*rolls.length)];
+         document.getElementById("frame5").textContent="⬦";
+         document.getElementById("frame4").textContent="⠀";
+         await sleep(250);
+         roll=rolls[Math.floor(Math.random()*rolls.length)];
+         if(rollTimes<=1) {
+            document.getElementById("frame6").textContent=roll;
+         }
+         if(rollTimes>1) {
+            document.getElementById("frame6").textContent+=roll;
+         }
+         document.getElementById("frame5").textContent="⠀";
+         
+         roller.disabled=false;
+      }
+     
+   </script>
+</html>
